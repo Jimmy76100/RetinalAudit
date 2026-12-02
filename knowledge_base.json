@@ -1,0 +1,133 @@
+[
+  {
+    "id": "ICDR-0",
+    "category": "Clinical grade",
+    "title": "No apparent DR",
+    "content": "Grade 0 (No apparent DR): No visible signs of diabetic eye damage were detected in this fundus image. Routine periodic diabetic eye monitoring (typically annual) and steady blood-sugar control are generally appropriate.",
+    "source": "Wilkinson et al., Ophthalmology 2003, doi:10.1016/S0161-6420(03)00475-5; ADA Standards of Care 2026, doi:10.2337/dc26-S012.",
+    "action": "Low risk: no visible DR signs. Routine periodic monitoring (typically annual) with steady glycemic control."
+  },
+  {
+    "id": "ICDR-1",
+    "category": "Clinical grade",
+    "title": "Mild NPDR",
+    "content": "Grade 1 (Mild NPDR): Very early diabetic changes—tiny red spots (microaneurysms) on small retinal blood vessels. Vision is usually unaffected; routine follow-up imaging (typically 6–12 months) and blood-sugar control are generally advised.",
+    "source": "Wilkinson et al., Ophthalmology 2003, doi:10.1016/S0161-6420(03)00475-5; ADA Standards of Care 2026, doi:10.2337/dc26-S012.",
+    "action": "Early stage: mild changes only. Routine follow-up monitoring (6-12 months) and glycemic control advised."
+  },
+  {
+    "id": "ICDR-2",
+    "category": "Clinical grade",
+    "title": "Moderate NPDR",
+    "content": "Grade 2 (Moderate NPDR): Noticeable changes in the retina's tiny blood vessels, such as small bleeds or yellow fluid deposits (exudates), beyond mild disease but not yet severe. Closer monitoring (typically 3–6 months) and full clinical correlation—including checking for macular edema—are advised.",
+    "source": "Wilkinson et al., Ophthalmology 2003, doi:10.1016/S0161-6420(03)00475-5; ADA Standards of Care 2026, doi:10.2337/dc26-S012.",
+    "action": "Moderate risk: closer follow-up (3-6 months) and full clinical correlation (including macular edema check)."
+  },
+  {
+    "id": "ICDR-3",
+    "category": "Clinical grade",
+    "title": "Severe NPDR",
+    "content": "Grade 3 (Severe NPDR): Significant retinal blood-vessel damage or blockage (4-2-1 clinical criteria) carrying a high risk of progression to sight-threatening bleeding. Close retinal follow-up and timely clinical evaluation for preventive treatment should be considered.",
+    "source": "Wilkinson et al., Ophthalmology 2003, doi:10.1016/S0161-6420(03)00475-5; ADA Standards of Care 2026, doi:10.2337/dc26-S012.",
+    "action": "High risk: close retinal follow-up and timely clinical evaluation for preventive treatment (laser/anti-VEGF)."
+  },
+  {
+    "id": "ICDR-4",
+    "category": "Clinical grade",
+    "title": "Proliferative DR",
+    "content": "Grade 4 (Proliferative DR): Advanced diabetic eye disease where fragile abnormal new blood vessels or internal bleeding can form inside the eye. Priority retinal evaluation and active treatment planning (such as anti-VEGF injections, laser therapy, or vitreoretinal assessment) are typically indicated.",
+    "source": "Wilkinson et al., Ophthalmology 2003, doi:10.1016/S0161-6420(03)00475-5; ADA Standards of Care 2026, doi:10.2337/dc26-S012.",
+    "action": "Sight-threatening alert: priority clinical verification and active treatment planning (anti-VEGF / laser)."
+  },
+  {
+    "id": "BIO-1",
+    "category": "Image-derived feature",
+    "title": "Green-channel mean",
+    "content": "Overall brightness of the eye photo inside the retina (green-channel mean); reflects camera lighting and natural eye pigment.",
+    "source": "PDEU minor project specification and investigator-supplied audit, November 2026."
+  },
+  {
+    "id": "BIO-2",
+    "category": "Image-derived feature",
+    "title": "Green-channel standard deviation",
+    "content": "Contrast between lighter and darker regions of the retina (green-channel spread); changes when spots or bleeds appear.",
+    "source": "PDEU minor project specification and investigator-supplied audit, November 2026."
+  },
+  {
+    "id": "BIO-3",
+    "category": "Image-derived feature",
+    "title": "Green skewness",
+    "content": "Balance of bright spots versus dark spots (green skewness); higher positive values often appear when bright yellow fluid deposits (exudates) are present.",
+    "source": "PDEU minor project specification and investigator-supplied audit, November 2026."
+  },
+  {
+    "id": "BIO-4",
+    "category": "Image-derived feature",
+    "title": "95th percentile ratio",
+    "content": "Level of bright patches in the retina (95th-percentile ratio); helps flag bright yellow fluid deposits (exudates).",
+    "source": "PDEU minor project specification and investigator-supplied audit, November 2026."
+  },
+  {
+    "id": "BIO-5",
+    "category": "Image-derived feature",
+    "title": "99th percentile ratio",
+    "content": "Intensity of the brightest highlights in the eye photo (99th-percentile ratio); reflects bright deposits, optic disc glow, or glare.",
+    "source": "PDEU minor project specification and investigator-supplied audit, November 2026."
+  },
+  {
+    "id": "BIO-6",
+    "category": "Image-derived feature",
+    "title": "Red-to-green ratio",
+    "content": "Natural red-to-green color balance of the retinal tissue; reflects blood-vessel tone and camera color profile.",
+    "source": "PDEU minor project specification and investigator-supplied audit, November 2026."
+  },
+  {
+    "id": "BIO-7",
+    "category": "Image-derived feature",
+    "title": "Dark lesion tail",
+    "content": "Fraction of unusually dark pixels in the retina (dark lesion tail); can rise with small retinal bleeds or prominent vessels.",
+    "source": "PDEU minor project specification and investigator-supplied audit, November 2026."
+  },
+  {
+    "id": "BIO-8",
+    "category": "Image-derived feature",
+    "title": "Vascular sharpness",
+    "content": "Sharpness of fine blood vessels and focus clarity (Laplacian + Sobel edge detail); shows whether vessel edges are crisp or slightly blurred.",
+    "source": "PDEU minor project specification and investigator-supplied audit, November 2026."
+  },
+  {
+    "id": "ARCH-CASCADE",
+    "category": "Architecture",
+    "title": "Biomarker-gated ordinal cascade",
+    "content": "Eight scaled biomarkers drive a sigmoid gate over CNN features. Four base CNNs estimate cumulative probabilities. Three upper-grade specialists apportion the base P(y>=2) mass among grades 2–4. The Combo A blend uses alpha 0.400. The project describes pure-APTOS specialist training with 2.5x asymmetric severe-margin loss and Mixup. These are image-derived features, not patient clinical records.",
+    "source": "PDEU minor project specification and investigator-supplied audit, November 2026."
+  },
+  {
+    "id": "BENCH-APTOS",
+    "category": "Benchmark",
+    "title": "APTOS internal validation and overfitting audit",
+    "content": "Locked internal validation N=733: 85.81% accuracy, 0.9071 QWK, 0.7362 macro F1, 96.45% within one grade. Referable F1 0.9299 (91.28% sensitivity, 96.55% specificity); sight-threatening F1 0.7486; severe F1 0.5676. Raw untuned QWK 0.9111 and within-one 96.86%. Leak-free five-fold out-of-fold aggregate: 84.86% accuracy, 0.9048 QWK, 0.7123 macro F1. Controlled EyePACS mixing reduced macro F1 by 0.0267. Thresholds were selected on internal validation.",
+    "source": "PDEU minor project specification and investigator-supplied audit, November 2026."
+  },
+  {
+    "id": "BENCH-IDRID",
+    "category": "Benchmark",
+    "title": "IDRiD cross-camera transfer and uncertainty",
+    "content": "Official untouched Kowa-camera test N=103. Zero-shot: 57.28% accuracy, 0.8097 QWK, 91.26% within one. Transfer: 66.99% accuracy, 0.8258 QWK, 92.23% within one, referable F1 0.9194, sight-threatening F1 0.8000, severe F1 0.5789, proliferative F1 0.6364. Mild F1 0.1429 with five eyes, all within one grade. Mean confidence 78.56% on correct and 63.46% on wrong predictions; reported gap +15.11 percentage points (underlying unrounded values unavailable). 1,000-sample bootstrap 95% intervals: QWK 0.735–0.898, referable F1 0.867–0.967. Exact matches rose from 59 to 69 of 103 (+10).",
+    "source": "PDEU minor project specification and investigator-supplied audit, November 2026."
+  },
+  {
+    "id": "LIMITS",
+    "category": "Limitations",
+    "title": "Research screening and image quality",
+    "content": "A 512px input can obscure ultra-fine new vessels on the disc or elsewhere (NVD/NVE). Prior laser (PRP) scars and media haze can confound grading. A heatmap highlights model sensitivity rather than identifying individual lesions. Clinical decision-support aid only—all findings, image quality, macular edema status, and management decisions require direct clinical verification.",
+    "source": "PDEU minor project specification and investigator-supplied audit, November 2026."
+  },
+  {
+    "id": "MODES",
+    "category": "Architecture",
+    "title": "Transfer and fast modes",
+    "content": "Cross-camera mode averages two IDRiD-tuned CORAL models (DenseNet 0.55, ConvNeXt 0.45). Fast mode uses one APTOS DenseNet. Both count outputs above 0.5 and bypass the upper-grade specialists.",
+    "source": "PDEU minor project specification and investigator-supplied audit, November 2026."
+  }
+]

@@ -1,0 +1,22 @@
+# Python 3.11 x64. Runtime uses only local files and optional loopback Ollama.
+# For an air-gapped Windows laptop, prepare wheels on a matching connected
+# Windows machine with the same Python version and architecture.
+# CPU example (single command):
+# py -3.11 -m pip download -d wheels --only-binary=:all: --extra-index-url https://download.pytorch.org/whl/cpu "torch==2.6.0+cpu" "torchvision==0.21.0+cpu" -r requirements.txt
+# For NVIDIA CUDA 12.4 wheels replace /cpu with /cu124 and +cpu with +cu124.
+# Choose the build supported by the laptop's NVIDIA driver. Copy wheels/ locally.
+# Offline install: python -m pip install --no-index --find-links=wheels -r requirements.txt
+# Place trusted models/ and sample_images/ beside app.py. Start: python app.py
+# Open http://127.0.0.1:5000 . Optional: pre-pull qwen3:1.7b before going offline.
+# If the saved sklearn scaler requires another version, match its training environment.
+Flask==3.1.2
+torch==2.6.0
+torchvision==0.21.0
+timm==1.0.15
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+scikit-learn==1.6.1
+joblib==1.4.2
+Pillow==11.3.0
+fpdf2==2.8.4
+matplotlib==3.10.1
