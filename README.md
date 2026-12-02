@@ -19,9 +19,6 @@ An end-to-end, privacy-preserving Diabetic Retinopathy (DR) screening web applic
 | **IDRiD External Zero-Shot (`n = 103`)** | **0.8056** (0.723–0.866) | 50.49% | **94.17%** | **0.8814** (AUC 0.9103) | **0.7761** (AUC 0.9129) |
 | **IDRiD External Fine-Tuned (`n = 103`)** | **0.8258** (0.735–0.898) | — | — | **0.9194** | **0.8000** |
 
-## Visual Overview
-![Architecture](assets/fig1_architecture.png)
-![Performance](assets/fig4_pergrade_f1.png)
 
 ## Tech Stack
 `Python` · `PyTorch` · `OpenCV` · `Scikit-learn` · `CORAL Ordinal Regression` · `Grad-CAM` · `Ollama (qwen3:1.7b)`
